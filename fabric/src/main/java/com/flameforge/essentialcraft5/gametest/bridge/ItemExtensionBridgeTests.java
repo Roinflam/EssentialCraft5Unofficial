@@ -8,11 +8,17 @@ import com.flameforge.essentialcraft5.registry.ECEssentialTools;
 import com.flameforge.essentialcraft5.shim.core.item.ItemHooks;
 import com.flameforge.essentialcraft5.shim.gametest.GameTestHolder;
 import com.flameforge.essentialcraft5.shim.gametest.PrefixGameTestTemplate;
+import net.minecraft.core.Holder;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.GameType;
 
 @GameTestHolder("essentialcraft5")
@@ -65,5 +71,38 @@ public final class ItemExtensionBridgeTests {
         helper.assertTrue(protectedHelmet.getDamageValue() == 0 && ordinary.getDamageValue() == 3,
                 "玩家穿戴的特殊头盔应免损耗，普通头盔仍按原版扣除");
         helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void extensionMethodsLiveOnTheVanillaClasses(GameTestHelper helper) {
+        // 精妙核心的 SophisticatedItem / SophisticatedItemStack 也往 Item / ItemStack 混入带默认方法的接口。
+        // 扩展方法只靠接口默认值时同名默认方法并存，JVM 一调用就抛 Conflicting default methods；
+        // 必须是类上的方法才压得住，这里盯住和精妙核心撞名的那几个。
+        helper.assertTrue(declares(Item.class, "shouldCauseReequipAnimation", ItemStack.class, ItemStack.class, boolean.class)
+                        && declares(Item.class, "getBurnTime", ItemStack.class, RecipeType.class)
+                        && declares(Item.class, "onItemUseFirst", ItemStack.class, UseOnContext.class)
+                        && declares(Item.class, "getFoodProperties", ItemStack.class, LivingEntity.class)
+                        && declares(Item.class, "onDroppedByPlayer", ItemStack.class, Player.class)
+                        && declares(Item.class, "getEnchantmentLevel", ItemStack.class, Holder.class),
+                "Item 的扩展方法应落在 Item 类上");
+        helper.assertTrue(declares(ItemStack.class, "onDroppedByPlayer", Player.class)
+                        && declares(ItemStack.class, "getBurnTime", RecipeType.class)
+                        && declares(ItemStack.class, "onItemUseFirst", UseOnContext.class)
+                        && declares(ItemStack.class, "getEnchantmentLevel", Holder.class),
+                "ItemStack 的扩展方法应落在 ItemStack 类上");
+        ItemStack stone = new ItemStack(Items.STONE);
+        helper.assertTrue(stone.getItem().shouldCauseReequipAnimation(stone, stone.copy(), false)
+                        && stone.getBurnTime(null) == 0 && stone.onDroppedByPlayer(null),
+                "类上的扩展方法照常按原行为调用");
+        helper.succeed();
+    }
+
+    private static boolean declares(Class<?> owner, String name, Class<?>... parameters) {
+        try {
+            owner.getDeclaredMethod(name, parameters);
+            return true;
+        } catch (NoSuchMethodException e) {
+            return false;
+        }
     }
 }
