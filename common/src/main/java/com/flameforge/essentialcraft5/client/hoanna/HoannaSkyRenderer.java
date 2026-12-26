@@ -314,8 +314,16 @@ public final class HoannaSkyRenderer {
         }
     }
 
-    // 只能在渲染线程调
+    // GL 资源只能在渲染线程释放；客户端断开连接的事件在 Netty 线程上，那边调就排到渲染线程下一帧（同 VfxAtlas）。
     public static void release() {
+        if (RenderSystem.isOnRenderThread()) {
+            releaseNow();
+        } else {
+            RenderSystem.recordRenderCall(() -> releaseNow());
+        }
+    }
+
+    private static void releaseNow() {
         dome = close(dome);
         band = close(band);
         fan = close(fan);
