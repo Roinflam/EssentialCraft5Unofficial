@@ -36,18 +36,22 @@ import net.fabricmc.fabric.api.transfer.v1.storage.StorageUtil;
 import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.Connection;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HopperBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.material.Fluids;
 import team.reborn.energy.api.EnergyStorage;
 import team.reborn.energy.api.base.SimpleEnergyStorage;
@@ -91,6 +95,39 @@ public final class TransferBridgeTests {
             helper.assertTrue(!second.getAsBoolean(), "移除后接口仍可用：" + block);
         }
         helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void blockEntityExtensionMethodsLiveOnTheClass(GameTestHelper helper) {
+        // Placebo 的 IBlockEntityExtension 也往 BlockEntity 上混入同名默认方法。
+        // 扩展方法必须是类上的方法，否则同名默认方法并存时 JVM 一调用就抛 Conflicting default methods。
+        helper.assertTrue(declares(BlockEntity.class, "handleUpdateTag", CompoundTag.class, HolderLookup.Provider.class)
+                        && declares(BlockEntity.class, "onDataPacket", Connection.class,
+                                ClientboundBlockEntityDataPacket.class, HolderLookup.Provider.class)
+                        && declares(BlockEntity.class, "invalidateCapabilities")
+                        && declares(BlockEntity.class, "onChunkUnloaded")
+                        && declares(BlockEntity.class, "getModelData")
+                        && declares(BlockEntity.class, "ec5$onLoad"),
+                "BlockEntity 的扩展方法应落在 BlockEntity 类上");
+        helper.setBlock(POS, Blocks.CHEST);
+        var chest = helper.getLevel().getBlockEntity(helper.absolutePos(POS));
+        helper.assertTrue(chest != null, "缺少箱子方块实体");
+        var registries = helper.getLevel().registryAccess();
+        chest.handleUpdateTag(chest.saveWithoutMetadata(registries), registries);
+        chest.onDataPacket(null, ClientboundBlockEntityDataPacket.create(chest), registries);
+        chest.invalidateCapabilities();
+        chest.onChunkUnloaded();
+        helper.assertTrue(chest.getModelData() != null, "模型数据不应为空");
+        helper.succeed();
+    }
+
+    private static boolean declares(Class<?> owner, String name, Class<?>... parameters) {
+        try {
+            owner.getDeclaredMethod(name, parameters);
+            return true;
+        } catch (NoSuchMethodException e) {
+            return false;
+        }
     }
 
     @GameTest(template = "empty")

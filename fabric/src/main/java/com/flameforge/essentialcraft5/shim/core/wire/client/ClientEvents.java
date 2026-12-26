@@ -77,10 +77,12 @@ public final class ClientEvents {
 
         ClientTickEvents.START_CLIENT_TICK.register(client -> GAME_BUS.post(new ClientTickEvent.Pre()));
         ClientTickEvents.END_CLIENT_TICK.register(client -> GAME_BUS.post(new ClientTickEvent.Post()));
+        // Fabric 的进入/断开事件在 Netty 线程上触发，NeoForge 的同名事件在主线程；转回客户端线程（渲染线程），
+        // 订阅者里有释放 GL 资源的（海尔纳天空的 VBO、腐蚀滤镜）。
         ClientPlayConnectionEvents.JOIN.register((listener, sender, client) ->
-                GAME_BUS.post(new ClientPlayerNetworkEvent.LoggingIn()));
+                client.execute(() -> GAME_BUS.post(new ClientPlayerNetworkEvent.LoggingIn())));
         ClientPlayConnectionEvents.DISCONNECT.register((listener, client) ->
-                GAME_BUS.post(new ClientPlayerNetworkEvent.LoggingOut()));
+                client.execute(() -> GAME_BUS.post(new ClientPlayerNetworkEvent.LoggingOut())));
         ClientReceiveMessageEvents.ALLOW_GAME.register((message, overlay) ->
                 !GAME_BUS.post(new ClientChatReceivedEvent.System(message, overlay)).isCanceled());
     }
