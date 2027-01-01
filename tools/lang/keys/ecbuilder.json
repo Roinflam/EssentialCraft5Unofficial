@@ -17,7 +17,7 @@
   },
   "tooltip.essentialcraft5.builder.mode.replace_all": {
     "en": "Fills air with the selected block (%s MRU each) and swaps every other block for it (%s MRU each)",
-    "zh": "空气格放上选定方块（每格 %s MRU），其它方块换成它（每格 %s MRU）"
+    "zh": "填充空气为选定方块（每格 %s MRU），同时更换其它方块为指定方块（每格 %s MRU）"
   },
   "tooltip.essentialcraft5.builder.p1": {
     "en": "Point 1: %s, %s, %s",
@@ -49,7 +49,7 @@
   },
   "message.essentialcraft5.builder.first": {
     "en": "[Building Wand] First point: %s, %s, %s",
-    "zh": "[创世神之杖] 第一点：%s, %s, %s"
+    "zh": "[创世神之杖] 结点 1：%s, %s, %s"
   },
   "message.essentialcraft5.builder.too_far": {
     "en": "[Building Wand] The points are too far apart (%s), max %s!",
@@ -57,11 +57,11 @@
   },
   "message.essentialcraft5.builder.second": {
     "en": "[Building Wand] Second point: %s, %s, %s",
-    "zh": "[创世神之杖] 第二点：%s, %s, %s"
+    "zh": "[创世神之杖] 结点 2：%s, %s, %s"
   },
   "message.essentialcraft5.builder.both_set": {
     "en": "[Building Wand] Both points are already set! Sneak + right-click the air to reset.",
-    "zh": "[创世神之杖] 两个点都已设置！潜行对空气右键可重置"
+    "zh": "[创世神之杖] 两个结点都已设置！潜行对空气右键可重置"
   },
   "message.essentialcraft5.builder.block": {
     "en": "[Building Wand] Block set to: %s",
@@ -69,7 +69,7 @@
   },
   "message.essentialcraft5.builder.reset": {
     "en": "[Building Wand] Both points reset!",
-    "zh": "[创世神之杖] 已重置两个点！"
+    "zh": "[创世神之杖] 已重置两个结点！"
   },
   "message.essentialcraft5.builder.filled": {
     "en": "[Building Wand] Done! %s blocks changed.",
@@ -77,7 +77,7 @@
   },
   "message.essentialcraft5.builder.filled_skipped": {
     "en": "[Building Wand] Done! %s blocks changed; %s spots skipped (the block can't stay there or something is in the way).",
-    "zh": "[创世神之杖] 完成，改动了 %s 格；%s 格放不下（立不住或者被挡着），跳过了"
+    "zh": "[创世神之杖] 完成，改动了 %s 格；%s 格无法放置（无法立住或被遮挡），已跳过"
   },
   "message.essentialcraft5.builder.filled_denied": {
     "en": "[Building Wand] Done! %s blocks changed; no permission for %s blocks, left unchanged.",
@@ -85,15 +85,15 @@
   },
   "message.essentialcraft5.builder.filled_skipped_denied": {
     "en": "[Building Wand] Done! %s blocks changed; %s spots skipped (the block can't stay there or something is in the way); no permission for %s blocks, left unchanged.",
-    "zh": "[创世神之杖] 完成，改动了 %s 格；%s 格放不下（立不住或者被挡着），跳过了；%s 格没有权限，未改动"
+    "zh": "[创世神之杖] 完成，改动了 %s 格；%s 格无法放置（无法立住或被遮挡），已跳过；%s 格没有权限，未改动"
   },
   "message.essentialcraft5.builder.denied": {
     "en": "[Building Wand] No permission for %s blocks, stopped: keep the selection out of other people's claims. %s blocks done.",
-    "zh": "[创世神之杖] 已有 %s 格没有权限，停下了：框选时避开别人的领地。完成了 %s 格"
+    "zh": "[创世神之杖] 已有 %s 格没有权限，停下了：你可能没有在这里施工的权限。完成了 %s 格"
   },
   "message.essentialcraft5.builder.denied_streak": {
     "en": "[Building Wand] %s blocks in a row were refused, stopped: you may not build here. %s blocks done.",
-    "zh": "[创世神之杖] 连续 %s 格被拒，已停工：此处不允许你施工。完成了 %s 格"
+    "zh": "[创世神之杖] 连续 %s 格被拒，已停工：你可能没有在这里施工的权限。完成了 %s 格"
   },
   "message.essentialcraft5.builder.too_big": {
     "en": "[Building Wand] The selection would have %s blocks, max %s!",
@@ -105,27 +105,27 @@
   },
   "message.essentialcraft5.builder.no_points": {
     "en": "[Building Wand] Set both points first.",
-    "zh": "[创世神之杖] 先设好两个点"
+    "zh": "[创世神之杖] 先设好两个结点"
   },
   "message.essentialcraft5.builder.no_block": {
     "en": "[Building Wand] Sneak + right-click a block to select it first.",
-    "zh": "[创世神之杖] 先潜行右键一个方块，把它选定"
+    "zh": "[创世神之杖] 先潜行右键一个方块，选定它"
   },
   "message.essentialcraft5.builder.other_dimension": {
     "en": "[Building Wand] The points are in another dimension.",
-    "zh": "[创世神之杖] 两个点不在这个维度"
+    "zh": "[创世神之杖] 不允许跨维度设置结点"
   },
   "message.essentialcraft5.builder.out_of_reach": {
     "en": "[Building Wand] Too far from the selection (stay within %s blocks).",
-    "zh": "[创世神之杖] 离选区太远了（要在 %s 格以内）"
+    "zh": "[创世神之杖] 离选区太远了（最大范围 %s 格）"
   },
   "message.essentialcraft5.builder.not_loaded": {
     "en": "[Building Wand] Part of the selection isn't loaded.",
-    "zh": "[创世神之杖] 选区有一部分还没加载"
+    "zh": "[创世神之杖] 选区尚未完全加载"
   },
   "message.essentialcraft5.builder.aim_unclear": {
     "en": "[Building Wand] That face can't be made out clearly from here.",
-    "zh": "[创世神之杖] 看不清那一面"
+    "zh": "[创世神之杖] 目标不明确"
   },
   "message.essentialcraft5.builder.busy": {
     "en": "[Building Wand] A job is in progress. Sneak + right-click the air to stop.",
@@ -137,15 +137,15 @@
   },
   "message.essentialcraft5.builder.started": {
     "en": "[Building Wand] Working on %s blocks...",
-    "zh": "[创世神之杖] 开工，选区共 %s 格……"
+    "zh": "[创世神之杖] 开始施工，选区共 %s 格……"
   },
   "message.essentialcraft5.builder.stopped": {
     "en": "[Building Wand] Stopped. %s blocks done.",
-    "zh": "[创世神之杖] 已停下，完成了 %s 格"
+    "zh": "[创世神之杖] 已停止，完成了 %s 格"
   },
   "message.essentialcraft5.builder.out_of_material": {
     "en": "[Building Wand] Out of %s. %s blocks done.",
-    "zh": "[创世神之杖] %s 用完了，完成了 %s 格"
+    "zh": "[创世神之杖] %s 已被耗尽！完成了 %s 格"
   },
   "message.essentialcraft5.builder.no_mru": {
     "en": "[Building Wand] Not enough MRU (%s needed). %s blocks done.",
@@ -153,87 +153,87 @@
   },
   "message.essentialcraft5.builder.interrupted": {
     "en": "[Building Wand] Interrupted: keep holding the wand and stay within %s blocks. %s blocks done.",
-    "zh": "[创世神之杖] 中断了：要一直拿着魔杖、留在 %s 格以内。完成了 %s 格"
+    "zh": "[创世神之杖] 被中断：要一直拿着魔杖并留在 %s 格以内。完成了 %s 格"
   },
   "message.essentialcraft5.builder.queued": {
     "en": "[Building Wand] Queued; %s ahead.",
-    "zh": "[创世神之杖] 已排队，前面还有 %s 个"
+    "zh": "[创世神之杖] 已进入队列，前面还有 %s 项"
   },
   "message.essentialcraft5.builder.queued_slot": {
     "en": "[Building Wand] Queued; waiting for a free slot.",
-    "zh": "[创世神之杖] 已排队，等空出名额"
+    "zh": "[创世神之杖] 已进入队列，等待空闲名额"
   },
   "message.essentialcraft5.builder.disabled_dimension": {
     "en": "[Building Wand] The wand doesn't work in this dimension.",
-    "zh": "[创世神之杖] 这个维度里不能使用魔杖"
+    "zh": "[创世神之杖] 该维度无法使用魔杖"
   },
   "message.essentialcraft5.builder.confirm_material": {
     "en": "[Building Wand] Material for only %s of %s blocks. Click again within 3 seconds to start anyway.",
-    "zh": "[创世神之杖] 材料只够 %s / %s 格，3 秒内再点一次照样开工"
+    "zh": "[创世神之杖] 材料只够 %s / %s 格！在 3 秒内再次点击强制执行"
   },
   "message.essentialcraft5.builder.confirm_mru": {
     "en": "[Building Wand] %s MRU available, %s needed. Click again within 3 seconds to start anyway.",
-    "zh": "[创世神之杖] 可用 MRU %s，这一单要 %s，3 秒内再点一次照样开工"
+    "zh": "[创世神之杖] 可用 MRU %s，这一单要 %s，在 3 秒内再次点击强制执行"
   },
   "message.essentialcraft5.builder.confirm_large": {
     "en": "[Building Wand] %s blocks to change. Click again within 3 seconds to start.",
-    "zh": "[创世神之杖] 要改动 %s 格，3 秒内再点一次开工"
+    "zh": "[创世神之杖] 要改动 %s 格，在 3 秒内再次点击开始执行"
   },
   "message.essentialcraft5.builder.pre_probe": {
     "en": "[Building Wand] About %s%% of this area is protected from you; those blocks will be skipped.",
-    "zh": "[创世神之杖] 这片范围约有 %s%% 你动不了，那部分会跳过"
+    "zh": "[创世神之杖] 这片范围约有 %s%% 受到保护；对应部分将被跳过"
   },
   "message.essentialcraft5.builder.paused_material": {
     "en": "[Building Wand] Out of %s; carry more and building resumes (%s s left).",
-    "zh": "[创世神之杖] %s 用完了，补到身上就接着施工（还剩 %s 秒）"
+    "zh": "[创世神之杖] %s 已耗尽，补充后继续施工（剩余 %s 秒）"
   },
   "message.essentialcraft5.builder.paused_mru": {
     "en": "[Building Wand] Not enough MRU (%s needed); recharge and building resumes (%s s left).",
-    "zh": "[创世神之杖] MRU 不够（要 %s），补上就接着施工（还剩 %s 秒）"
+    "zh": "[创世神之杖] MRU 不足（要求 %s），补充后继续施工（剩余 %s 秒）"
   },
   "message.essentialcraft5.builder.resumed": {
     "en": "[Building Wand] Resumed.",
-    "zh": "[创世神之杖] 接着施工"
+    "zh": "[创世神之杖] 正在继续"
   },
   "message.essentialcraft5.builder.broken_only": {
     "en": "%s blocks were removed but not replaced: no permission to place there.",
-    "zh": "%s 格只拆未放：原方块已拆除，但没有放置权限"
+    "zh": "%s 格未能防止：原方块已拆除，但没有放置权限"
   },
   "message.essentialcraft5.builder.queued_own": {
     "en": "[Building Wand] Queued; it will start once your current job is done.",
-    "zh": "[创世神之杖] 已排队，当前这一单完成后开工"
+    "zh": "[创世神之杖] 已进入队列，当前这一单完成后开始"
   },
   "message.essentialcraft5.builder.unloaded": {
     "en": "%s blocks were in unloaded chunks and were skipped.",
-    "zh": "%s 格所在的区块没加载，跳过了"
+    "zh": "%s 格所在的区块未被加载，已跳过"
   },
   "message.essentialcraft5.builder.undo_started": {
     "en": "[Building Wand] Undoing %s blocks...",
-    "zh": "[创世神之杖] 撤销中，共 %s 格……"
+    "zh": "[创世神之杖] 正在撤销，共 %s 格……"
   },
   "message.essentialcraft5.builder.undone": {
     "en": "[Building Wand] Undone: %s blocks taken back and refunded; %s had changed and were left alone.",
-    "zh": "[创世神之杖] 已撤销：收回 %s 格并退还材料；%s 格已经变了，没有动"
+    "zh": "[创世神之杖] 已撤销：收回 %s 格并退还材料；%s 格已被更改"
   },
   "message.essentialcraft5.builder.undo_none": {
     "en": "[Building Wand] Nothing to undo. Only placements can be undone; clearing can't.",
-    "zh": "[创世神之杖] 没有能撤销的。只能撤销放置，清除的结果不能撤销"
+    "zh": "[创世神之杖] 无可撤销项目。只能撤销放置，清除的结果不能撤销"
   },
   "message.essentialcraft5.builder.undo_cleared": {
     "en": "[Building Wand] The last job was a removal, which cannot be undone",
-    "zh": "[创世神之杖] 上一次是清除，清除的结果无法撤销"
+    "zh": "[创世神之杖] 上次工作是清除。清除的结果无法撤销"
   },
   "message.essentialcraft5.builder.undo_expired": {
     "en": "[Building Wand] The last placement is too old or in another dimension.",
-    "zh": "[创世神之杖] 上一次放置已经过了时限，或者不在这个维度"
+    "zh": "[创世神之杖] 上一次放置已超过时限，或者不在当前维度"
   },
   "message.essentialcraft5.builder.undo_off": {
     "en": "[Building Wand] Undo is turned off on this server.",
-    "zh": "[创世神之杖] 这个服务器关掉了撤销"
+    "zh": "[创世神之杖] 服务器关闭了撤销功能"
   },
   "message.essentialcraft5.builder.undo_hint": {
     "en": "[Building Wand] Nothing running. Hold the wand key and right-click to undo the last placement.",
-    "zh": "[创世神之杖] 没有在施工。按住魔杖键再右键，可以撤销上一次放置"
+    "zh": "[创世神之杖] 未施工。按住魔杖键再右键，可以撤销上一次放置"
   },
   "message.essentialcraft5.builder.shape_now": {
     "en": "[Building Wand] Shape: %s",
@@ -269,7 +269,7 @@
   },
   "message.essentialcraft5.builder.surveying_busy": {
     "en": "[Building Wand] Still measuring. Wait a moment, or sneak + right-click the air to stop.",
-    "zh": "[创世神之杖] 还在测量，请稍等；潜行对空气右键可以停下"
+    "zh": "[创世神之杖] 正在测量，请稍等；潜行对空气右键可以停下"
   },
   "message.essentialcraft5.builder.survey_stopped": {
     "en": "[Building Wand] Measuring stopped.",
@@ -289,7 +289,7 @@
   },
   "message.essentialcraft5.builder.face_covered": {
     "en": "[Building Wand] That face is covered or is not a solid block face, so there is nothing to lay along it.",
-    "zh": "[创世神之杖] 这一面被遮住了，或点中的不是方块的面，无法沿面铺设"
+    "zh": "[创世神之杖] 这一面被遮挡，或选中的不是方块的面，无法沿面铺设"
   },
   "message.essentialcraft5.builder.face_no_size": {
     "en": "[Building Wand] Surface takes its extent from the connected blocks and has no size to set; tap %s to open the Blueprint Table and change shape.",
@@ -353,7 +353,7 @@
   },
   "hud.essentialcraft5.builder.face_covered": {
     "en": "%s: this face is covered",
-    "zh": "%s：这一面被遮住了"
+    "zh": "%s：这一面被遮挡"
   },
   "hud.essentialcraft5.builder.face_count": {
     "en": "%s %s blocks",
@@ -385,7 +385,7 @@
   },
   "hud.essentialcraft5.builder.blocked": {
     "en": "Blocked %s",
-    "zh": "放不下 %s"
+    "zh": "无法放置 %s"
   },
   "hud.essentialcraft5.builder.material": {
     "en": "%s: %s on hand",
@@ -545,11 +545,11 @@
   },
   "tooltip.essentialcraft5.builder_module.range": {
     "en": "Blocks per job ×%s, plane and line sides ×%s (rounded down, within the server limit)",
-    "zh": "一次可改动的格数 ×%s，铺面、直线的边长 ×%s（向下取整，不超过服务器设定的上限）"
+    "zh": "一次可改动的格数 ×%s，铺面、直线的边长 ×%s（向下取整）"
   },
   "tooltip.essentialcraft5.builder_module.haste": {
     "en": "Blocks placed, removed or swapped per tick ×%s (server-wide limits still apply)",
-    "zh": "每刻至多放置、拆除、替换的格数 ×%s（仍受全服每刻总量的限制）"
+    "zh": "每 tick至多放置、拆除、替换的格数 ×%s"
   },
   "tooltip.essentialcraft5.builder_module.efficiency": {
     "en": "MRU per block ×%s (rounded down)",
@@ -561,11 +561,11 @@
   },
   "tooltip.essentialcraft5.builder_module.mix": {
     "en": "Lays up to %s kinds of blocks mixed in set proportions; when one kind runs out, the others fill in",
-    "zh": "可按设定的比例混用至多 %s 种方块；某一种用完时由其余几种补上"
+    "zh": "可按设定的比例混用至多 %s 种方块；某一种用完时由其余几种替代"
   },
   "tooltip.essentialcraft5.builder_module.salvage": {
     "en": "Items from removed blocks go into carried bags first, then the inventory, then drop at your feet; items on the discard list are thrown away",
-    "zh": "拆除所得的物品先放入身上的背包类容器，放不下再放入背包，仍放不下则掉在脚下；丢弃清单中的物品拆下后直接舍弃"
+    "zh": "拆除所得的物品先放入身上的背包类容器，丢弃清单中的物品拆下后直接舍弃"
   },
   "tooltip.essentialcraft5.builder_module.not_paver": {
     "en": "Cannot be fitted to a Paving Wand",
@@ -845,7 +845,7 @@
   },
   "gui.essentialcraft5.builder_panel.module.haste": {
     "en": "Works on more blocks per tick",
-    "zh": "每刻施工更多格"
+    "zh": "每 tick施工更多格"
   },
   "gui.essentialcraft5.builder_panel.module.efficiency": {
     "en": "Uses less MRU per block",
@@ -897,7 +897,7 @@
   },
   "gui.essentialcraft5.builder_panel.limit.speed": {
     "en": "%s blocks per tick",
-    "zh": "每刻 %s 格"
+    "zh": "每 tick %s 格"
   },
   "gui.essentialcraft5.builder_panel.limit.reach": {
     "en": "Reach %s blocks",
@@ -909,7 +909,7 @@
   },
   "gui.essentialcraft5.builder_panel.limits_brief1": {
     "en": "%s blocks · side %s · %s/tick",
-    "zh": "%s 格 · 边长 %s · 每刻 %s"
+    "zh": "%s 格 · 边长 %s · 每 tick %s"
   },
   "gui.essentialcraft5.builder_panel.limits_brief2": {
     "en": "Reach %s · undo %s",
@@ -993,7 +993,7 @@
   },
   "gui.essentialcraft5.builder_panel.undo.off": {
     "en": "Undo is disabled on this server",
-    "zh": "这个服务器关闭了撤销"
+    "zh": "服务器已停用撤销功能"
   },
   "gui.essentialcraft5.builder_panel.undo.unknown": {
     "en": "Loading…",
@@ -1073,7 +1073,7 @@
   },
   "gui.essentialcraft5.builder_panel.bp.ahead": {
     "en": "Top view · facing up",
-    "zh": "俯视 · 上方为面朝方向"
+    "zh": "俯视"
   },
   "gui.essentialcraft5.builder_panel.bp.front_view": {
     "en": "Front view",
@@ -1093,7 +1093,7 @@
   },
   "gui.essentialcraft5.builder_panel.bp.covered": {
     "en": "This face is covered",
-    "zh": "这一面被遮住了"
+    "zh": "这一面被遮挡"
   },
   "gui.essentialcraft5.builder_panel.bp.none": {
     "en": "Nothing to change",

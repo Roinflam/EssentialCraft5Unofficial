@@ -17,7 +17,7 @@
   },
   "message.essentialcraft5.mru_coil.warning": {
     "en": "Warning: you are inside %s's MRU Coil range. It is about to fire, get out!",
-    "zh": "警告：你进入了%s的 MRU 特斯拉线圈射程，马上就要放电，快离开！"
+    "zh": "警告：你已进入%s的 MRU 特斯拉线圈射程，即将释放辐射，请立即离开！"
   },
   "gui.essentialcraft5.mru_coil.status.active": {
     "en": "Range: %s",
@@ -25,11 +25,11 @@
   },
   "gui.essentialcraft5.mru_coil.status.active.hint.0": {
     "en": "Targets it can see within a %s-block sphere around the coil get zapped",
-    "zh": "以线圈为中心、半径 %s 格的球里，看得见的目标都会挨电"
+    "zh": "以线圈为中心、半径 %s 格的球里，看得见的目标都会受到伤害"
   },
   "gui.essentialcraft5.mru_coil.status.active.hint.1": {
     "en": "Each target hit costs %s MRU; misses cost nothing",
-    "zh": "每打中一个目标花 %s MRU，没打中不花"
+    "zh": "每成功打中一个目标消耗 %s MRU"
   },
   "gui.essentialcraft5.mru_coil.status.incomplete": {
     "en": "Incomplete",
@@ -41,7 +41,7 @@
   },
   "gui.essentialcraft5.mru_coil.status.incomplete.hint.1": {
     "en": "See the Tesla chapter of the research book for the layout",
-    "zh": "怎么摆见研究手册的「特斯拉」一章"
+    "zh": "具体方法见研究手册的「特斯拉」一章"
   },
   "gui.essentialcraft5.mru_coil.status.redstone": {
     "en": "Stopped by redstone",
@@ -49,7 +49,7 @@
   },
   "gui.essentialcraft5.mru_coil.status.redstone.hint": {
     "en": "It stops while it gets a redstone signal and resumes as soon as the signal is gone",
-    "zh": "通着红石信号就停机，信号撤掉马上恢复"
+    "zh": "收到红石信号时停机"
   },
   "gui.essentialcraft5.mru_coil.status.no_mru": {
     "en": "Not enough MRU",
@@ -85,15 +85,15 @@
   },
   "gui.essentialcraft5.mru_coil.players.on.hint": {
     "en": "It attacks players who are not on its whitelist (never the player who placed it)",
-    "zh": "现在会打白名单以外的玩家（放下它的人永远不打）"
+    "zh": "会攻击除所属者外，白名单以外的玩家"
   },
   "gui.essentialcraft5.mru_coil.players.on.hint.trespassers": {
     "en": "It attacks intruders: players standing where the player who placed it may build but they may not, such as in that player's claim without trust (never whitelisted players or the player who placed it)",
-    "zh": "现在会打闯进来的人：站在放下它的人能动、自己却没有权限的地方的玩家（比如进了领地却没被信任；白名单上的人、放下它的人不打）"
+    "zh": "会攻击闯入者：即位于所有者可修改、自身却无权限区域的玩家（例如进入领地却未获信任；白名单成员与所有者不受攻击）"
   },
   "gui.essentialcraft5.mru_coil.players.off.hint": {
     "en": "It only attacks monsters, never players",
-    "zh": "现在只打怪，不打任何玩家"
+    "zh": "只攻击敌对生物，不再攻击任何玩家"
   },
   "gui.essentialcraft5.mru_coil.players.rules": {
     "en": "Players are warned first; players it can't see, players near the world spawn and players who just respawned after a coil death are spared",
@@ -105,19 +105,19 @@
   },
   "gui.essentialcraft5.mru_coil.players.locked": {
     "en": "Only the player who placed it can switch this",
-    "zh": "只有放下它的人能切换"
+    "zh": "只有所属者能切换"
   },
   "gui.essentialcraft5.mru_coil.players.no_owner.0": {
     "en": "No player placed this coil, so it has no owner",
-    "zh": "这台线圈不是玩家放下的，没有主人"
+    "zh": "这台线圈不是玩家放下的，没有所属者"
   },
   "gui.essentialcraft5.mru_coil.players.no_owner.1": {
     "en": "A coil without an owner only attacks monsters",
-    "zh": "没有主人的线圈只打怪、不打玩家"
+    "zh": "没有所属者的线圈默认只攻击敌对生物，不攻击任何玩家"
   },
   "gui.essentialcraft5.mru_coil.players.disabled": {
     "en": "Coils in this world never attack players",
-    "zh": "这个世界里的线圈不打玩家"
+    "zh": "这个世界里的线圈不会攻击玩家"
   },
   "gui.essentialcraft5.mru_coil.slot.gem.0": {
     "en": "Bound gem",
@@ -133,7 +133,7 @@
   },
   "gui.essentialcraft5.mru_coil.slot.list.1": {
     "en": "Players on it are never attacked and can open this screen (view only)",
-    "zh": "名单上的人不挨电，还能打开这个界面（只能看）"
+    "zh": "白名单上的人将不被攻击，并能阅读这份白名单"
   },
   "gui.essentialcraft5.mru_coil.slot.locked": {
     "en": "Only the player who placed it can change this",
@@ -141,11 +141,11 @@
   },
   "tooltip.essentialcraft5.player_list.empty": {
     "en": "No one is listed",
-    "zh": "名单是空的"
+    "zh": "白名单是空的"
   },
   "tooltip.essentialcraft5.player_list.count": {
     "en": "%s players listed:",
-    "zh": "名单上有 %s 人："
+    "zh": "白名单上有 %s 人："
   },
   "tooltip.essentialcraft5.player_list.entry": {
     "en": " · %s",
@@ -157,11 +157,11 @@
   },
   "tooltip.essentialcraft5.player_list.usage.0": {
     "en": "Right-click: add yourself",
-    "zh": "右键：把自己写上去"
+    "zh": "右键：将自己加入白名单"
   },
   "tooltip.essentialcraft5.player_list.usage.1": {
     "en": "Right-click another player: add them",
-    "zh": "对着别的玩家右键：把他写上去"
+    "zh": "对其他玩家右键：将其加入白名单"
   },
   "tooltip.essentialcraft5.player_list.usage.2": {
     "en": "Sneak + right-click: remove yourself",
@@ -169,35 +169,35 @@
   },
   "tooltip.essentialcraft5.player_list.usage.3": {
     "en": "Craft it on its own: clear the list",
-    "zh": "单独放进工作台：清空名单"
+    "zh": "单独放进工作台：清空白名单"
   },
   "message.essentialcraft5.player_list.added_self": {
     "en": "You are now on the list",
-    "zh": "已把你写进名单"
+    "zh": "已把你写进白名单"
   },
   "message.essentialcraft5.player_list.already_self": {
     "en": "You are already on the list",
-    "zh": "你已经在名单上了"
+    "zh": "你已在白名单中"
   },
   "message.essentialcraft5.player_list.removed_self": {
     "en": "You have been removed from the list",
-    "zh": "已把你从名单上划掉"
+    "zh": "已把你从白名单上移除"
   },
   "message.essentialcraft5.player_list.not_listed": {
     "en": "You are not on the list",
-    "zh": "名单上本来就没有你"
+    "zh": "你不在白名单内"
   },
   "message.essentialcraft5.player_list.added_other": {
     "en": "Added %s to the list",
-    "zh": "已把%s写进名单"
+    "zh": "已把%s写进白名单"
   },
   "message.essentialcraft5.player_list.already_other": {
     "en": "%s is already on the list",
-    "zh": "%s已经在名单上了"
+    "zh": "%s已在白名单中"
   },
   "message.essentialcraft5.player_list.full": {
     "en": "The list is full (%s players at most)",
-    "zh": "名单满了（最多 %s 人）"
+    "zh": "白名单已满（最多 %s 人）"
   },
   "structure.essentialcraft5.mru_coil.base": {
     "en": "Magic, pale, mithriline or demonic plating, or void stone (any color)",

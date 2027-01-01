@@ -1,11 +1,11 @@
 {
   "tooltip.essentialcraft5.mru_converter": {
     "en": "Turns MRU into Forge Energy (FE), or into Botania mana when Botania is installed, and pushes it into the blocks touching it",
-    "zh": "把 MRU 换成能量（FE），装了植物魔法时也能换成它的魔力，推给贴着它的方块"
+    "zh": "把 MRU 转换为 FE 能量，安装植物魔法后也可转换为魔力，推送至相邻方块"
   },
   "tooltip.essentialcraft5.mru_converter.rate": {
     "en": "Converts up to %1$s MRU per tick into %2$s FE",
-    "zh": "每刻最多换 %1$s MRU，出 %2$s FE"
+    "zh": "每 tick最多转换 %1$s MRU，出 %2$s FE"
   },
   "tooltip.essentialcraft5.mru_converter.rate_mana": {
     "en": "or %s Botania mana",
@@ -13,7 +13,7 @@
   },
   "tooltip.essentialcraft5.mru_converter.infinite_rate": {
     "en": "Uses no MRU: makes %s FE per tick",
-    "zh": "不耗 MRU：每刻出 %s FE"
+    "zh": "不耗 MRU：每 tick出 %s FE"
   },
   "tooltip.essentialcraft5.creative.infinite_mru_converter": {
     "en": "Pushes Forge Energy (FE) or Botania mana into the blocks touching it",
@@ -25,19 +25,19 @@
   },
   "gui.essentialcraft5.mru_converter.status.working.hint": {
     "en": "Sending to the blocks around it",
-    "zh": "正在往旁边的方块送"
+    "zh": "正在发送至旁边的方块"
   },
   "gui.essentialcraft5.mru_converter.status.no_receiver": {
     "en": "Nothing takes it",
-    "zh": "旁边没人收"
+    "zh": "无接收者"
   },
   "gui.essentialcraft5.mru_converter.status.no_receiver.hint": {
     "en": "None of the six blocks touching it can take energy right now (full ones don't count). It stops once a second's worth is stored and uses no more MRU",
-    "zh": "贴着它的六个面没有收得下能量的方块（满了的也算没有）。攒满 1 秒的量它就停下，不再吃 MRU"
+    "zh": "贴着它的六个面没有空余接收者"
   },
   "gui.essentialcraft5.mru_converter.status.no_receiver.hint_mana": {
     "en": "None of the six blocks touching it is taking mana right now: a full mana pool, or a runic altar or terrestrial agglomeration plate without a recipe on it, takes none. It stops once a second's worth is stored and uses no more MRU",
-    "zh": "贴着它的六个面没有正在收魔力的方块：魔力池满了、符文祭坛和泰拉凝聚板没摆配方时都不收。攒满 1 秒的量它就停下，不再吃 MRU"
+    "zh": "贴着它的六个面没有正在接收魔力的方块"
   },
   "gui.essentialcraft5.mru_converter.status.no_mru.hint": {
     "en": "Put a Bound Gem linked to an MRU source in the gem slot",
@@ -49,35 +49,35 @@
   },
   "gui.essentialcraft5.mru_converter.status.mode_off": {
     "en": "This output is off",
-    "zh": "这种输出已关闭"
+    "zh": "此种输出已关闭"
   },
   "gui.essentialcraft5.mru_converter.status.mode_off.hint": {
     "en": "This converter doesn't make this kind right now; try the other mode button",
-    "zh": "这台转换器现在不出这一种，点另一个模式按钮试试"
+    "zh": "这台转换器现在不转换此种能源。点另一个模式按钮试试"
   },
   "gui.essentialcraft5.mru_converter.status.no_botania": {
     "en": "Botania not loaded",
-    "zh": "植物魔法没有加载"
+    "zh": "未安装植物魔法"
   },
   "gui.essentialcraft5.mru_converter.status.no_botania.hint": {
     "en": "Mana mode needs Botania. Click Energy to output energy instead",
-    "zh": "魔力模式要装植物魔法；点「能量」改出能量"
+    "zh": "魔力模式要求安装植物魔法。点「能量」按键改为输出能量"
   },
   "gui.essentialcraft5.mru_converter.status.owner_limit": {
     "en": "Too many running",
-    "zh": "同时工作的太多"
+    "zh": "同时工作的机器太多"
   },
   "gui.essentialcraft5.mru_converter.status.owner_limit_count": {
     "en": "At most %s of your converters work at the same time",
-    "zh": "你同时最多有 %s 台转换器在工作"
+    "zh": "每人同时最多 %s 台转换器在工作"
   },
   "gui.essentialcraft5.mru_converter.status.owner_limit.hint": {
     "en": "The earliest placed ones go first; break one and this one takes over within a few seconds",
-    "zh": "最早放下的那几台优先；拆掉一台，几秒内就轮到它"
+    "zh": "最早放下的转换器优先工作，拆除旧机器后几秒内轮换"
   },
   "gui.essentialcraft5.mru_converter.status.no_owner.hint": {
     "en": "Nobody placed this converter by hand, so it won't work. Break it and place it again yourself",
-    "zh": "这台转换器不是玩家亲手放下的，不会工作；拆下来自己重新放一次"
+    "zh": "该转换器未被绑定至任何玩家，请拆下后手动放置"
   },
   "gui.essentialcraft5.mru_converter.mode.energy": {
     "en": "Energy",
@@ -89,11 +89,11 @@
   },
   "gui.essentialcraft5.mru_converter.mode.energy.tooltip": {
     "en": "Energy (FE): pushed into touching blocks that take energy; cables can pull it too",
-    "zh": "能量（FE）：推给贴着的、收能量的方块，电缆也能从这里抽"
+    "zh": "能量（FE）：发送给相邻可接收能量的方块，也可接入电缆"
   },
   "gui.essentialcraft5.mru_converter.mode.mana.tooltip": {
     "en": "Mana (Botania): pushed into touching mana pools, mana spreaders and other blocks that are taking mana",
-    "zh": "魔力（植物魔法）：推给贴着的魔力池、魔力发射器这些正在收魔力的方块"
+    "zh": "魔力（植物魔法）：推给贴着的魔力池、魔力发射器等可接收魔力的方块"
   },
   "gui.essentialcraft5.mru_converter.mode.selected": {
     "en": "Current mode",
@@ -101,7 +101,7 @@
   },
   "gui.essentialcraft5.mru_converter.mode.switch": {
     "en": "Click to switch; whatever is still in the buffer is cleared",
-    "zh": "点一下切换；缓存里还没送出去的会清掉"
+    "zh": "点击切换；缓存中未输出的内容将被清除"
   },
   "gui.essentialcraft5.mru_converter.mode.needs_botania": {
     "en": "Needs Botania",
@@ -109,7 +109,7 @@
   },
   "gui.essentialcraft5.mru_converter.mode.off": {
     "en": "This output is off",
-    "zh": "这种输出已关闭"
+    "zh": "此种输出已关闭"
   },
   "gui.essentialcraft5.mru_converter.unit.energy": {
     "en": "FE",
@@ -125,15 +125,15 @@
   },
   "gui.essentialcraft5.mru_converter.output.hint": {
     "en": "Average sent per tick over the last second",
-    "zh": "近 1 秒平均每刻送出去多少"
+    "zh": "近 1 秒内平均每 tick 发送量"
   },
   "gui.essentialcraft5.mru_converter.output.max": {
     "en": "At most %1$s %2$s per tick",
-    "zh": "每刻最多送 %1$s %2$s"
+    "zh": "每 tick最多发送 %1$s %2$s"
   },
   "gui.essentialcraft5.mru_converter.output.mru": {
     "en": "Converts up to %s MRU per tick",
-    "zh": "每刻最多换 %s MRU"
+    "zh": "每 tick最多发送 %s MRU"
   },
   "gui.essentialcraft5.mru_converter.buffer": {
     "en": "Buffer %1$s / %2$s %3$s",
@@ -141,18 +141,18 @@
   },
   "gui.essentialcraft5.mru_converter.buffer.hint": {
     "en": "Converted but not sent yet. Once a second's worth is stored, it uses no more MRU",
-    "zh": "换好、还没送出去的。攒满 1 秒的量就不再吃 MRU"
+    "zh": "已被转换但未能输出。储存 1 秒的转换量后不再工作"
   },
   "gui.essentialcraft5.mru_converter.buffer.switch": {
     "en": "Switching modes clears the buffer",
-    "zh": "切换模式会清掉缓存"
+    "zh": "切换模式将清除缓存！"
   },
   "gui.essentialcraft5.mru_converter.infinite": {
     "en": "Uses no MRU",
-    "zh": "不耗 MRU"
+    "zh": "不消耗 MRU"
   },
   "gui.essentialcraft5.mru_converter.infinite.hint": {
     "en": "Outputs as much as converting %s MRU per tick would",
-    "zh": "按每刻换 %s MRU 的量输出"
+    "zh": "按每 tick转换 %s MRU 的量输出"
   }
 }
